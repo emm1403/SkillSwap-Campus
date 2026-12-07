@@ -571,7 +571,7 @@ def crear_pdf(destino, modalidad, data, nombre_fuente, advertencias, demo=False)
              HRFlowable(width="100%", thickness=1, color=colors.HexColor("#008B87"), spaceAfter=10)]
     if modalidad in ("simulacro", "soluciones") and not data.get("preguntas"):
         story.append(para("Ninguna pregunta superó todos los controles. Consulta el informe de validación; no se publican soluciones dudosas.", estilos_pdf["txt"]))
-    if modalidad == "guia" and not data.get("conceptos"):
+    if modalidad == "guia" and not data.get("conceptos") and not data.get("conceptos_pendientes"):
         story.append(para("No hay conceptos suficientemente verificados para mostrar. Consulta el informe de validación.", estilos_pdf["txt"]))
     if modalidad == "guia":
         story += [para(data["titulo"], estilos_pdf["h1"]), para(data["introduccion"], estilos_pdf["txt"]),
@@ -590,6 +590,53 @@ def crear_pdf(destino, modalidad, data, nombre_fuente, advertencias, demo=False)
                 bloques.append(para("SIN VERIFICACIÓN SEMÁNTICA INDEPENDIENTE", estilos_pdf["small"]))
             bloques.append(para(referencia(c), estilos_pdf["small"]))
             story.append(KeepTogether(bloques))
+            if c.get("fragmento_fuente"):
+                story.append(para("Lectura del documento original (contrasta las afirmaciones de la IA): " + c["fragmento_fuente"], estilos_pdf["small"]))
+        if data.get("introduccion_borrador"):
+            story.append(para("Introducción generada · pendiente de revisión", estilos_pdf["h1"]))
+            story.append(para("BORRADOR SIN VALIDACIÓN INDEPENDIENTE. Contrasta cada afirmación con el PDF original.", estilos_pdf["small"]))
+            story.append(para(data["introduccion_borrador"], estilos_pdf["txt"]))
+        if data.get("conceptos_pendientes"):
+            story.append(para("Conceptos en borrador · NO aprobados", estilos_pdf["h1"]))
+            story.append(para("Las explicaciones siguientes NO pasaron todos los controles. Pueden contener errores, y un fallo HTTP 429 solo indica revisión técnica incompleta. No las utilices como contenido validado.", estilos_pdf["small"]))
+            for i, c in enumerate(data["conceptos_pendientes"], 1):
+                bloques = [para(f"Borrador {i}. {c.get('titulo', '')}", estilos_pdf["h2"]),
+                           para(c.get("explicacion", ""), estilos_pdf["txt"])]
+                if c.get("ejemplo"):
+                    bloques.append(para("Ejemplo propuesto, no verificado: " + str(c["ejemplo"]), estilos_pdf["txt"]))
+                bloques.append(para(referencia(c) + " · SIN APROBACIÓN AUTOMÁTICA", estilos_pdf["small"]))
+                if c.get("contradiccion_fuente"):
+                    bloques.append(para("ALERTA: LA EXPLICACIÓN CONTRADICE LA CANTIDAD DEL PDF. NO USAR SIN CORRECCIÓN.", estilos_pdf["h2"]))
+                if c.get("revision_motivo"):
+                    bloques.append(para("Motivo pendiente: " + str(c["revision_motivo"]), estilos_pdf["small"]))
+                story.append(KeepTogether(bloques))
+                if c.get("fragmento_fuente"):
+                    story.append(para("Lectura del documento original (texto de consulta, no validado por IA): " + c["fragmento_fuente"], estilos_pdf["small"]))
+        # Actividades de estudio para todas las secciones: no generan hechos nuevos.
+        todos_estudio = list(data.get("conceptos", [])) + list(data.get("conceptos_pendientes", []))
+        if todos_estudio:
+            story.append(para("Actividades de aprendizaje autónomo", estilos_pdf["h1"]))
+            story.append(para("Estas preguntas orientan la lectura del PDF original; no incluyen respuestas generadas ni se consideran verificadas.", estilos_pdf["small"]))
+            for i, c in enumerate(todos_estudio, 1):
+                nombre = str(c.get("titulo", "Concepto"))
+                pag = c.get("pagina")
+                referencia_txt = f" (consulta la página PDF {pag})" if pag else " (localiza su sección en tus apuntes)"
+                story.append(para(f"{i}. {nombre}{referencia_txt}", estilos_pdf["h2"]))
+                story.append(para(f"• ¿Qué detecta o mide {nombre} según esa página? Diferencia el blanco biológico del resultado reportado.", estilos_pdf["txt"]))
+                story.append(para("• Señala una capacidad y una limitación documentadas. Copia la frase justificativa; si el material no lo indica, responde «no consta».", estilos_pdf["txt"]))
+                if c.get("estado_revision") != "APROBACION_AUTOMATICA":
+                    story.append(para("• Identifica qué afirmación del borrador no ha sido confirmada y compruébala directamente en la fuente.", estilos_pdf["txt"]))
+            if len(todos_estudio) >= 2:
+                aa, bb = (str(c.get("titulo", "")) for c in todos_estudio[:2])
+                story.append(para("Ejercicio de comparación", estilos_pdf["h2"]))
+                story.append(para(f"Compara {aa} y {bb} en una tabla propia con: objetivo, principio de funcionamiento, resultados reportados y limitaciones. Completa solo las columnas que puedas respaldar con el PDF.", estilos_pdf["txt"]))
+        if data.get("relaciones_borrador") or data.get("errores_borrador"):
+            story.append(para("Ideas de repaso · borrador no verificado", estilos_pdf["h1"]))
+            story.append(para("Estas propuestas requieren revisión con el documento original.", estilos_pdf["small"]))
+            for x in data.get("relaciones_borrador", []):
+                story.append(para("Relación propuesta: " + str(x), estilos_pdf["txt"]))
+            for x in data.get("errores_borrador", []):
+                story.append(para("Posible confusión: " + str(x), estilos_pdf["txt"]))
         if data.get("relaciones"):
             story.append(para("Cómo se relacionan los conceptos", estilos_pdf["h1"]))
             for x in data["relaciones"]:

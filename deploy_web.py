@@ -19,6 +19,10 @@ from src.main import main as flet_main  # noqa: E402
 
 app = flet_fastapi.FastAPI(title="SkillSwap Campus", docs_url=None, redoc_url=None)
 
+# El navegador envia el PDF a FastAPI directamente, sin depender de FilePicker web.
+from pdf_upload_bridge import upload_router  # noqa: E402
+app.include_router(upload_router)
+
 @app.get("/health")
 def health():
     return {"status": "ok", "app": "SkillSwap Campus", "service": "web"}

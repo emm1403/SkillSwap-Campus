@@ -17,6 +17,7 @@ import flet as ft
 # Importar el motor local tanto desde VS Code como desde la carpeta del proyecto.
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from studysprint_quiz import publicar as publicar_quiz
+from pdf_upload_bridge import create_ticket, consume_ticket
 
 API = os.getenv("SKILLSWAP_API_URL", "http://127.0.0.1:8000").rstrip("/")
 # Identidad visual SkillSwap Campus 2026
@@ -85,7 +86,7 @@ def main(page: ft.Page):
     # Estado temporal de StudySprint: la clave Groq permanece SOLO en el servidor.
     selected_pdf = {"name": None, "bytes": None}
     plus_file_label = ft.Text("Todavía no has seleccionado un PDF.", color="#475569")
-    plus_consent = ft.Checkbox(label="Autorizo enviar el TEXTO del PDF a Groq para generar materiales.", value=False)
+    plus_consent = ft.Checkbox(label="Autorizo procesar el texto de mi PDF para crear una guía de lectura.", value=False)
     plus_status = ft.Text("", color=TEAL)
     plus_results = ft.Column(spacing=12)
     plus_previous = {"job_id": None, "source_name": None, "revision": {}}
@@ -154,6 +155,38 @@ def main(page: ft.Page):
 
     pdf_picker = ft.FilePicker(on_result=handle_file_selected)
     page.services.append(pdf_picker)
+
+    # Alternativa robusta para el navegador: formulario HTML nativo de carga.
+    # Cada sesión tiene un ticket aleatorio y temporal, sin revelar el token de login.
+    upload_ticket = create_ticket()
+    upload_origin = (os.getenv("SKILLSWAP_PUBLIC_URL") or
+                     os.getenv("RENDER_EXTERNAL_URL") or
+                     "http://127.0.0.1:8000").rstrip("/")
+    upload_url = f"{upload_origin}/study-upload/{upload_ticket}"
+
+    def confirmar_pdf_web(e):
+        result = consume_ticket(upload_ticket)
+        if result is None:
+            plus_file_label.value = ("No hay un PDF cargado todavía. Abre el enlace, "
+                                     "selecciona un PDF y pulsa Subir PDF. Luego vuelve aquí.")
+        else:
+            selected_pdf.update({"name": result["name"], "bytes": result["bytes"]})
+            plus_file_label.value = (f"PDF seleccionado: {result['name']} "
+                                     f"({len(result['bytes']) // 1024} KB)")
+            plus_status.value = "PDF recibido. Ya puedes generar tu guía de lectura."
+        actualizar_seguro()
+
+    def formulario_carga_pdf():
+        return [
+            ft.Text("Carga web de PDF (compatible con Render)",
+                    color=BLUE, weight=ft.FontWeight.BOLD),
+            ft.Button(content="Abrir formulario para subir PDF",
+                      action=ft.OpenUrl(upload_url)),
+            ft.Text("Si no abre otra pestaña, copia este enlace y pégalo en el navegador:",
+                    size=12, color=MUTED),
+            ft.TextField(value=upload_url, read_only=True, label="Enlace temporal de carga"),
+            button("Ya subí el PDF · Confirmar archivo", confirmar_pdf_web, False),
+        ]
 
 
     def request(method, path, data=None, params=None):
@@ -307,7 +340,7 @@ def main(page: ft.Page):
                     ft.Row([badge("BIENVENIDA", "#33FFFFFF", "#FFFFFF")]),
                     ft.Text("Tu comunidad de aprendizaje,\nen un solo lugar.",
                             size=27, weight=ft.FontWeight.BOLD, color="#FFFFFF"),
-                    ft.Text("Intercambia habilidades, encuentra tutores y estudia con IA.",
+                    ft.Text("Intercambia habilidades, encuentra tutores y organiza tus apuntes.",
                             color="#DDEAFF", size=14),
                 ], spacing=12),
                 gradient=ft.LinearGradient(begin=ft.Alignment.TOP_LEFT,
@@ -468,8 +501,8 @@ def main(page: ft.Page):
             tile(ft.Icons.GROUP, "Encontrar tutores",
                  "Conecta con estudiantes compatibles.", "matches", TEAL, SOFT_TEAL),
             solicitudes_tile,
-            tile(ft.Icons.AUTO_AWESOME, "StudySprint AI · Plus",
-                 "Apuntes PDF, guías y exámenes.", "plus", "#CB6C21", "#FFF2E3"),
+            tile(ft.Icons.AUTO_AWESOME, "StudySprint · Centro de estudio",
+                 "Guías de lectura y examen de práctica.", "plus", "#CB6C21", "#FFF2E3"),
         ], spacing=13, run_spacing=13)
 
         credit_help = ft.Container(
@@ -1050,11 +1083,12 @@ def main(page: ft.Page):
             actualizar_seguro()
             return
         if not plus_consent.value:
-            plus_status.value = "Marca la autorización antes de generar recursos con IA."
+            plus_status.value = "Marca la autorización para procesar el PDF."
             actualizar_seguro()
             return
         plus_busy = True
-        plus_status.value = "Generando y revisando contenido con IA..."
+        plus_status.value = ("Organizando el documento y preparando la guía de lectura..."
+                             if kind == "guia" else "Generando material de estudio...")
         plus_results.controls = []
         actualizar_seguro()
         try:
@@ -1074,6 +1108,26 @@ def main(page: ft.Page):
                     raise RuntimeError(str(reason))
                 return resp.json()
             output = await asyncio.to_thread(send)
+            # Piloto estable: las guías se generan desde texto local del PDF, sin Groq.
+            # Su resultado NO debe describirse como 0/4 conceptos validados.
+            if kind == "guia":
+                jobid = output.get("job_id")
+                nombre = output.get("files", {}).get("guia", "01_guia_explicativa.pdf")
+                plus_status.value = "Guía de lectura generada. Descarga el PDF para ver tus lecturas y ejercicios."
+                plus_results.controls = [
+                    card(
+                        ft.Text("Guía de lectura lista", size=19,
+                                weight=ft.FontWeight.BOLD, color=BLUE),
+                        ft.Text("Organizada con extractos del documento original, "
+                                "referencias de página y actividades de repaso.", color=INK),
+                        ft.Text("Los extractos no son explicaciones verificadas ni "
+                                "certificación académica. Contrástalos con el PDF original.",
+                                size=12, color=MUTED),
+                        button("Guardar " + nombre,
+                               lambda e, j=jobid: plus_download("guia", j)),
+                    )
+                ]
+                return
             plus_previous.update({"job_id": output.get("job_id"),
                                   "source_name": selected_pdf["name"],
                                   "revision": output.get("revision", {})})
@@ -1425,9 +1479,7 @@ def main(page: ft.Page):
                          ft.Text("Fuente: " + str(reparar_state.get("source_name", ""))),
                          ft.Text("Cada consulta es individual y puede gastar cuota de Groq. "
                                  "La propuesta NO se vuelve evaluable hasta pasar otra revisión independiente."),
-                         ft.Button(content="Seleccionar PDF original",
-                                   action=ft.PickFiles(pdf_picker, allow_multiple=False, with_data=True,
-                                       file_type=ft.FilePickerFileType.CUSTOM, allowed_extensions=["pdf"])),
+                         *formulario_carga_pdf(),
                          plus_file_label, plus_consent, reparar_status)]
         revision = reparar_state.get("revision", {})
         controls.append(card(ft.Text(f"Aprobadas por controles automáticos: {revision.get('preguntas_aprobadas', 0)} / "
@@ -1516,91 +1568,49 @@ def main(page: ft.Page):
     def plus_view():
         info = request("GET", "/plus/status")
         access = bool(info.get("can_generate"))
-        controls = [header(), button("← Volver al inicio", lambda e:go("home"), False),
-                    card(title("StudySprint AI · Plus"),
-                         ft.Text("Analiza apuntes PDF, practica preguntas y descarga guías de estudio."),
-                         ft.Text("Piloto académico: IA y referencias pueden equivocarse. Máximo 10 páginas y 8 MB."),
-                         ft.Text("Acceso: " + ("Piloto habilitado" if info.get("pilot_demo") else
-                                                "Plus" if info.get("premium") else "Bloqueado (Free)"), color=TEAL if access else "#A42C2C"))]
+        controls = [
+            header(),
+            button("← Volver al inicio", lambda e: go("home"), False),
+            card(
+                title("StudySprint · Centro de estudio"),
+                ft.Text("Convierte tus apuntes PDF en una guía de lectura y practica "
+                        "con nuestro examen interactivo de demostración.", color=INK),
+                ft.Text("Guías organizadas a partir del texto del documento, sin consultas a Groq. "
+                        "Máximo 10 páginas y 8 MB. Los extractos deben comprobarse con el original.",
+                        color=MUTED, size=12),
+                ft.Text("Acceso: " + ("Piloto habilitado" if info.get("pilot_demo") else
+                                     "Plus" if info.get("premium") else "Bloqueado (Free)"),
+                        color=TEAL if access else "#A42C2C"),
+            ),
+        ]
         if access:
-            # Recupera la guía más reciente de esta cuenta que perdió la revisión
-            # por límites temporales. El PDF fuente debe volver a seleccionarse.
-            try:
-                anterior = request("GET", "/plus/latest")
-                if anterior.get("available"):
-                    plus_previous.update({"job_id": anterior["job_id"],
-                                          "source_name": anterior["source_name"],
-                                          "revision": anterior.get("revision", {})})
-                    previo = anterior.get("revision", {})
-                    controls.append(card(
-                        ft.Text("Continuar una guía anterior", weight=ft.FontWeight.BOLD, color=BLUE),
-                        ft.Text("Documento: " + anterior["source_name"]),
-                        ft.Text(f"{previo.get('conceptos_aprobados_automaticamente', 0)} conceptos aprobados; "
-                                f"{previo.get('reintentos_disponibles', 0)} sin revisión por fallo técnico."),
-                        ft.Text("Selecciona otra vez ese PDF, autoriza el envío y pulsa continuar. "
-                                "No se volverá a generar la guía."),
-                        button("Continuar revisión pendiente", plus_retry)))
-            except Exception:
-                # Servidores anteriores a 5I: la pantalla principal sigue disponible.
-                pass
-            try:
-                if plus_exam_previous.get("seleccion_catalogo") and plus_exam_previous.get("job_id"):
-                    examen = {"available": True, **plus_exam_previous}
-                else:
-                    examen = request("GET", "/plus/latest-exam")
-                if examen.get("available"):
-                    plus_exam_previous.update({"job_id": examen["job_id"],
-                        "source_name":examen["source_name"],
-                        "revision":examen.get("revision",{})})
-                    est = examen.get("revision", {})
-                    controls.append(card(
-                        ft.Text("Continuar un simulacro anterior",weight=ft.FontWeight.BOLD,color=BLUE),
-                        ft.Text("Documento: " + examen["source_name"]),
-                        ft.Text(f"Aprobadas: {est.get('preguntas_aprobadas',0)} / "
-                                f"{est.get('preguntas_totales',0)}; pendientes: "
-                                f"{est.get('preguntas_pendientes',0)}."),
-                        ft.Text("Selecciona otra vez el mismo PDF y autoriza el análisis. "
-                                "Se revisarán solo preguntas pendientes, sin regenerar."),
-                        button("Continuar revisión del simulacro",plus_exam_retry)))
-            except Exception:
-                pass
-            controls.append(card(
-                ft.Text("Examen interactivo · Fase 5K", weight=ft.FontWeight.BOLD, color=BLUE),
-                ft.Text("Prueba la interfaz con un examen editorial de VPH sin Groq ni consumo de créditos."),
-                button("Mis simulacros generados desde PDF", cargar_catalogo),
-                button("Ver historial de prácticas", cargar_historial),
-                button("Probar examen interactivo (demostración)", comenzar_quiz_demo),
-                ft.Text("Para practicar con tus propios simulacros, primero deben existir preguntas "
-                        "que hayan superado la validación automática.", color="#475569"),
-                button("Practicar con mi último examen aprobado", comenzar_quiz_real)))
             async def gen_guia(e):
                 await plus_generate("guia")
-            async def gen_simulacro(e):
-                await plus_generate("simulacro")
-            async def gen_ambos(e):
-                await plus_generate("ambos")
             controls.append(card(
-                ft.Button(
-                    content="Seleccionar apuntes PDF",
-                    action=ft.PickFiles(
-                        pdf_picker,
-                        allow_multiple=False,
-                        with_data=True,
-                        file_type=ft.FilePickerFileType.CUSTOM,
-                        allowed_extensions=["pdf"],
-                    ),
-                ),
+                ft.Text("Guía de lectura basada en PDF", size=18,
+                        color=BLUE, weight=ft.FontWeight.BOLD),
+                ft.Text("Carga tus apuntes para obtener lecturas organizadas por página "
+                        "y actividades de repaso. No es una guía explicativa validada.",
+                        color=MUTED, size=12),
+                *formulario_carga_pdf(),
                 plus_file_label,
                 plus_consent,
-                ft.Text("¿Qué deseas generar?", weight=ft.FontWeight.BOLD, color=BLUE),
-                button("Guía explicativa", gen_guia),
-                button("Simulacro y solucionario", gen_simulacro),
-                button("Todo: guía + simulacro", gen_ambos)))
+                button("Generar guía de lectura", gen_guia, icon=ft.Icons.MENU_BOOK),
+            ))
             controls.extend([plus_status, plus_results])
+            controls.append(card(
+                ft.Text("Examen interactivo de demostración", size=18,
+                        color=BLUE, weight=ft.FontWeight.BOLD),
+                ft.Text("Cuestionario editorial para conocer el sistema de práctica. "
+                        "No depende de Groq ni representa una evaluación certificada.",
+                        color=MUTED, size=12),
+                button("Iniciar examen de demostración", comenzar_quiz_demo),
+                button("Ver historial de prácticas", cargar_historial, False),
+            ))
         else:
-            controls.append(card(ft.Text("El modo Plus requiere acceso autorizado. "
-                                        "Para probarlo sin cobrar, activa STUDYSPRINT_PILOT_DEMO=1 "
-                                        "en el .env del servidor y reinicia la Terminal 1.")))
+            controls.append(card(ft.Text(
+                "Este módulo requiere acceso autorizado. Para el piloto académico, "
+                "configura STUDYSPRINT_PILOT_DEMO=1 en el servidor.")))
         return controls
 
     def refresh():
