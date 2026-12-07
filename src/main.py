@@ -298,7 +298,7 @@ def main(page: ft.Page):
             alert(str(err),True)
 
     def login_view():
-        email = ft.TextField(label="Correo", value="ana@example.com")
+        email = ft.TextField(label="Correo", hint_text="Ingresa tu correo electrónico")
         password = ft.TextField(label="Contraseña", password=True, can_reveal_password=True)
         return [
             header(),
