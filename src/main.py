@@ -155,34 +155,6 @@ def main(page: ft.Page):
     pdf_picker = ft.FilePicker(on_result=handle_file_selected)
     page.services.append(pdf_picker)
 
-    async def pick_pdf_alternativo(e):
-        """Respaldo para navegadores donde la acción PickFiles no abre el diálogo.
-
-        En Flet Web el selector se ejecuta desde el cliente; este método
-        asíncrono es un segundo camino de selección, pensado para Chromium.
-        """
-        plus_status.value = "Abriendo selector alternativo de PDF..."
-        actualizar_seguro()
-        try:
-            archivos = await pdf_picker.pick_files(
-                allow_multiple=False,
-                with_data=True,
-                file_type=ft.FilePickerFileType.CUSTOM,
-                allowed_extensions=["pdf"],
-            )
-            if archivos:
-                from types import SimpleNamespace
-                handle_file_selected(SimpleNamespace(files=archivos))
-                plus_status.value = "PDF recibido; puedes elegir qué deseas generar."
-            else:
-                plus_status.value = (
-                    "No se seleccionó un archivo. Si no apareció la ventana, "
-                    "prueba en Chrome y revisa los bloqueos del navegador."
-                )
-        except Exception as error:
-            plus_status.value = "No se pudo abrir el selector alternativo: " + str(error)
-        actualizar_seguro()
-
 
     def request(method, path, data=None, params=None):
         headers = {"Authorization": "Bearer " + token} if token else {}
@@ -1608,22 +1580,22 @@ def main(page: ft.Page):
             async def gen_ambos(e):
                 await plus_generate("ambos")
             controls.append(card(
-                button("Seleccionar apuntes PDF", lambda e: None),  # sustituido abajo por acción nativa
+                ft.Button(
+                    content="Seleccionar apuntes PDF",
+                    action=ft.PickFiles(
+                        pdf_picker,
+                        allow_multiple=False,
+                        with_data=True,
+                        file_type=ft.FilePickerFileType.CUSTOM,
+                        allowed_extensions=["pdf"],
+                    ),
+                ),
                 plus_file_label,
                 plus_consent,
                 ft.Text("¿Qué deseas generar?", weight=ft.FontWeight.BOLD, color=BLUE),
                 button("Guía explicativa", gen_guia),
                 button("Simulacro y solucionario", gen_simulacro),
                 button("Todo: guía + simulacro", gen_ambos)))
-            # Este botón abre el selector desde el cliente (incluido Android).
-            controls[-1].content.controls[0] = ft.Button(
-                content="Seleccionar apuntes PDF",
-                action=ft.PickFiles(pdf_picker, allow_multiple=False, with_data=True,
-                    file_type=ft.FilePickerFileType.CUSTOM, allowed_extensions=["pdf"]))
-            # Opción de respaldo: útil cuando el diálogo nativo no responde
-            # en algunos clientes web; no altera el flujo de generación.
-            controls[-1].content.controls.insert(1,
-                button("Seleccionar PDF (alternativo)", pick_pdf_alternativo, False))
             controls.extend([plus_status, plus_results])
         else:
             controls.append(card(ft.Text("El modo Plus requiere acceso autorizado. "
