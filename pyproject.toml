@@ -1,0 +1,13 @@
+[project]
+name = "skillswap-campus"
+version = "0.1.0"
+description = "Intercambio universitario de habilidades"
+requires-python = ">=3.10"
+dependencies = ["flet"]
+
+[tool.flet]
+product = "SkillSwap Campus"
+org = "com.skillswapcampus"
+
+[tool.flet.app]
+path = "src"

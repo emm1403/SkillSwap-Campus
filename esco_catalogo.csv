@@ -1,0 +1,66 @@
+﻿uri,label,category,skill_type
+http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,Python (programación informática),Programación,knowledge
+http://data.europa.eu/esco/skill/c3a03c5a-c260-4c26-9b9a-873abb396f4d,MATLAB,Programación,knowledge
+http://data.europa.eu/esco/skill/b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f,C++,Programación,knowledge
+http://data.europa.eu/esco/skill/19a8293b-8e95-4de3-983f-77484079c389,Java (programación informática),Programación,knowledge
+http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,JavaScript,Programación,knowledge
+http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,programación informática,Programación,knowledge
+http://data.europa.eu/esco/skill/69bbd53f-fbb0-4476-b4b2-ef7844464e28,programación web,Programación,knowledge
+http://data.europa.eu/esco/skill/5b9cde20-f1b9-4adc-bfb3-dbf70b14138d,utilizar programación orientada a objetos,Programación,skill/competence
+http://data.europa.eu/esco/skill/5ef0c719-5bcb-49f8-b8eb-824388225333,utilizar programación con scripts,Programación,skill/competence
+http://data.europa.eu/esco/skill/000f1d3d-220f-4789-9c0a-cc742521fb02,Haskell,Programación,knowledge
+http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,SQL,Programación,knowledge
+http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777,CSS,Programación,knowledge
+http://data.europa.eu/esco/skill/4339176e-3acd-4f7f-a5d9-445bee3d23f2,matemáticas,Matemáticas y estadística,knowledge
+http://data.europa.eu/esco/skill/55e910e4-736d-44cf-bfa9-b15adc5d91d2,álgebra,Matemáticas y estadística,knowledge
+http://data.europa.eu/esco/skill/0760bfac-9a03-427a-ad84-ccd33a2f2ae8,modelación matemática,Matemáticas y estadística,knowledge
+http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833,estadística,Matemáticas y estadística,knowledge
+http://data.europa.eu/esco/skill/a261c61a-29b8-4b6a-a283-e5a7d5077352,bioestadística,Matemáticas y estadística,knowledge
+http://data.europa.eu/esco/skill/382c11ed-20d5-4ae7-b60e-15fec527fa6c,aplicar métodos de análisis estadísticos,Matemáticas y estadística,skill/competence
+http://data.europa.eu/esco/skill/31c69100-b612-4a61-8db5-fd314318854c,ejecutar cálculos matemáticos analíticos,Matemáticas y estadística,skill/competence
+http://data.europa.eu/esco/skill/7e5a7bec-0e19-4a35-b27b-1c4a6d9c4de0,física matemática,Matemáticas y estadística,knowledge
+http://data.europa.eu/esco/skill/692ace70-7f97-4214-92bd-88f7637d8a44,física,Ciencias,knowledge
+http://data.europa.eu/esco/skill/37f621a7-8346-472a-b6fd-a226751a27d8,química orgánica,Ciencias,knowledge
+http://data.europa.eu/esco/skill/1b61166d-0495-4f16-aff0-f564d3a8afb3,química analítica,Ciencias,knowledge
+http://data.europa.eu/esco/skill/1d4b74b0-1a48-48ec-a3cd-26cca0c212a3,química biológica,Ciencias,knowledge
+http://data.europa.eu/esco/skill/9433da85-70fa-4a25-8f96-71fa59dd1989,biología,Ciencias,knowledge
+http://data.europa.eu/esco/skill/8f2a4d74-b16f-4023-8fc1-b8dc8b21ffb9,biología molecular,Ciencias,knowledge
+http://data.europa.eu/esco/skill/70d9b308-f8f2-4a4f-b4d9-54b5c8648c05,biología sintética,Ciencias,knowledge
+http://data.europa.eu/esco/skill/e464363b-8346-421d-9035-52118b76d8c8,biología computacional,Ciencias,knowledge
+http://data.europa.eu/esco/skill/9ec4252d-cbe8-4134-88fa-549dee1883f3,anatomía humana,Ciencias,knowledge
+http://data.europa.eu/esco/skill/0bc42cda-a6f0-4cac-9b34-7911faba0bd4,microbiología y parasitología,Ciencias,knowledge
+http://data.europa.eu/esco/skill/cde9911c-f92e-4de1-811f-336e177ac4ce,química,Ciencias,knowledge
+http://data.europa.eu/esco/skill/95c35c3a-035f-47c2-90cf-7e934d20fc08,electrónica,Ingeniería y diseño,knowledge
+http://data.europa.eu/esco/skill/557d1221-0235-4a48-ada5-8fca73443627,principios de la electrónica,Ingeniería y diseño,knowledge
+http://data.europa.eu/esco/skill/4b164a27-849f-4be2-ae79-d26a4969b677,microelectrónica,Ingeniería y diseño,knowledge
+http://data.europa.eu/esco/skill/86ff9a65-66eb-4c8f-93d8-22e0a467fc08,electrónica de potencia,Ingeniería y diseño,knowledge
+http://data.europa.eu/esco/skill/190b7060-79fa-4450-9a3d-c4ce63b0fa4d,soldar componentes en placas electrónicas,Ingeniería y diseño,skill/competence
+http://data.europa.eu/esco/skill/02c71cde-f513-43da-8952-0974763c7568,interpretar diagramas de circuitos,Ingeniería y diseño,skill/competence
+http://data.europa.eu/esco/skill/77bf865e-6360-424f-9d77-ce03918c7dcf,diseñar placas de circuitos impresos,Ingeniería y diseño,skill/competence
+http://data.europa.eu/esco/skill/b34e2ba1-9080-48c9-9b42-ee9192a4d3f1,utilizar programas de diseño asistido por ordenador,Ingeniería y diseño,skill/competence
+http://data.europa.eu/esco/skill/9c071f1d-eac3-449d-b004-c14775b5a3b9,ingeniería mecánica,Ingeniería y diseño,knowledge
+http://data.europa.eu/esco/skill/87b1c959-236d-4761-b3be-b1c729497f75,mecánica de fluidos,Ingeniería y diseño,knowledge
+http://data.europa.eu/esco/skill/8a06c621-adfe-41df-8fe9-6b33f1ea3f0a,biomecánica,Ingeniería y diseño,knowledge
+http://data.europa.eu/esco/skill/2964011e-f828-4c6c-b98b-51e984d66365,mecánica de los materiales,Ingeniería y diseño,knowledge
+http://data.europa.eu/esco/skill/2bbdea06-a265-42b5-bb4f-7241b661f069,electromecánica,Ingeniería y diseño,knowledge
+http://data.europa.eu/esco/skill/6d3edede-8951-4621-a835-e04323300fa0,inglés,Idiomas,knowledge
+http://data.europa.eu/esco/skill/7ce196c4-65c5-4aa0-88a2-9ab08eb9fd49,inglés académico,Idiomas,knowledge
+http://data.europa.eu/esco/skill/0ee9e985-0ee5-4a73-8a12-78b53b261bb2,interactuar verbalmente en inglés,Idiomas,skill/competence
+http://data.europa.eu/esco/skill/3993c87c-7719-4186-811b-8ddfb40e76be,escribir en inglés,Idiomas,skill/competence
+http://data.europa.eu/esco/skill/64ff8d5f-58a8-4efb-af5a-e161854b3e9a,comprender el inglés hablado,Idiomas,skill/competence
+http://data.europa.eu/esco/skill/7ee20fe2-facd-4cc5-837b-927429e0e7ac,comprender el inglés escrito,Idiomas,skill/competence
+http://data.europa.eu/esco/skill/14ee9f76-3524-43d5-8a1a-5ba8283f8bd7,español,Idiomas,knowledge
+http://data.europa.eu/esco/skill/97bd1c21-66b2-4b7e-ad0f-e3cda590e378,análisis de datos,Datos e inteligencia artificial,knowledge
+http://data.europa.eu/esco/skill/2b92a5b2-6758-4ee3-9fb4-b6387a55cc8f,realizar un análisis de datos,Datos e inteligencia artificial,skill/competence
+http://data.europa.eu/esco/skill/1973c966-f236-40c9-b2d4-5d71a89019be,utilizar software de hojas de cálculo,Datos e inteligencia artificial,skill/competence
+http://data.europa.eu/esco/skill/29fb0fb5-dfc4-4098-ac9b-3a712000f48f,gestionar bases de datos,Datos e inteligencia artificial,skill/competence
+http://data.europa.eu/esco/skill/4463a721-69f3-413d-8321-43e3af13a4f1,utilizar bases de datos,Datos e inteligencia artificial,skill/competence
+http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,aprendizaje automático,Datos e inteligencia artificial,knowledge
+http://data.europa.eu/esco/skill/8369c2d6-c100-4cf6-bd83-9668d8678433,utilizar aprendizaje automático,Datos e inteligencia artificial,skill/competence
+http://data.europa.eu/esco/skill/e465a154-93f7-4973-9ce1-31659fe16dd2,principios de la inteligencia artificial,Datos e inteligencia artificial,knowledge
+http://data.europa.eu/esco/skill/ab1e97ed-2319-4293-a8b7-072d2648822f,sistemas de gestión de bases de datos,Datos e inteligencia artificial,knowledge
+http://data.europa.eu/esco/skill/08b04e53-ed25-41a2-9f90-0b9cd939ba3d,gestionar datos de investigación,Investigación y comunicación,skill/competence
+http://data.europa.eu/esco/skill/0ee7b0d6-db98-4785-9948-f2ef415d155a,redactar propuestas de investigación,Investigación y comunicación,skill/competence
+http://data.europa.eu/esco/skill/234aeb8d-56c3-4531-9193-1c5e6a8d16cb,utilizar software para presentaciones,Investigación y comunicación,skill/competence
+http://data.europa.eu/esco/skill/fd446407-b08e-49da-b8e3-7e7c79618c3f,realizar presentaciones en público,Investigación y comunicación,skill/competence
+http://data.europa.eu/esco/skill/c3e36d05-8ae8-447f-bb2b-6f9409f85389,proporcionar presentaciones visuales de datos,Investigación y comunicación,skill/competence

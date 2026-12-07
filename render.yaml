@@ -1,0 +1,15 @@
+# DEMO GRATIS: filesystem efimero. Datos de cuentas, tutorias y PDF
+# SE PERDERAN en reinicios / inactividad / redeploy. Solo usuarios ficticios.
+services:
+  - type: web
+    name: skillswap-campus-demo
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn deploy_web:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /health
+    envVars:
+      - key: STUDYSPRINT_PILOT_DEMO
+        value: "0"
+      - key: GROQ_API_KEY
+        sync: false

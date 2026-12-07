@@ -1,0 +1,152 @@
+{
+  "titulo": "Simulacro de VPH corregido para pruebas de interfaz",
+  "source_name": "apuntes_VPH.pdf",
+  "source_sha256": "2e8c9b6220ba50c1be2672bc2396b3b4b789c3b9ba47a682dc1765f46866389c",
+  "nota": "Revisión editorial asistida basada exclusivamente en el PDF. No es una certificación docente ni una validación automática de Groq. No utilizar para evaluación oficial sin revisión humana.",
+  "preguntas": [
+    {
+      "tipo": "opcion_multiple",
+      "nivel": "básico",
+      "enunciado": "¿Cuál descripción corresponde a la prueba Captura de Híbridos 2 (CH2)?",
+      "opciones": [
+        "A. Detecta 13 tipos de VPH de alto riesgo mediante sondas de ARN, sin identificar cada genotipo.",
+        "B. Identifica específicamente los genotipos 16 y 18 mediante PCR.",
+        "C. Cuantifica el ARNm E6/E7 de cada genotipo de alto riesgo.",
+        "D. Detecta exclusivamente la proteína E6 mediante tira de flujo lateral."
+      ],
+      "respuesta": "A",
+      "explicacion": "CH2 utiliza sondas de ARN que forman híbridos con ADN viral. El resultado indica presencia de alguno de 13 tipos de alto riesgo, pero no identifica cuál.",
+      "paginas": [
+        2,
+        3
+      ]
+    },
+    {
+      "tipo": "opcion_multiple",
+      "nivel": "básico",
+      "enunciado": "¿Qué ventaja operativa de CareHPV indican los apuntes?",
+      "opciones": [
+        "A. Permite diferenciar individualmente todos los genotipos detectados.",
+        "B. Se requiere un luminómetro para cada muestra individual.",
+        "C. Puede procesar unas 90 muestras en 2,5 horas y no requiere refrigeración para almacenarse.",
+        "D. Necesita aproximadamente 15 días para entregar resultados en su formato habitual."
+      ],
+      "respuesta": "C",
+      "explicacion": "CareHPV comparte el principio de captura de híbridos, pero se describe como más rápida y apta para entornos de recursos limitados.",
+      "paginas": [
+        3
+      ]
+    },
+    {
+      "tipo": "opcion_multiple",
+      "nivel": "intermedio",
+      "enunciado": "¿Qué diferencia correctamente a Cervista HPV HR de Cervista HPV 16/18?",
+      "opciones": [
+        "A. HPV HR detecta solamente proteínas; HPV 16/18 detecta ARN.",
+        "B. HPV HR detecta cualitativamente 14 tipos de alto riesgo sin tipificarlos; HPV 16/18 identifica esos dos genotipos.",
+        "C. HPV HR emplea captura de híbridos y HPV 16/18 usa tira de flujo lateral.",
+        "D. Las dos pruebas permiten identificar por separado los 14 tipos."
+      ],
+      "respuesta": "B",
+      "explicacion": "Los apuntes distinguen dos ensayos Cervista: HR para detección cualitativa de 14 tipos sin diferenciación individual, y Cervista HPV 16/18 para esos genotipos.",
+      "paginas": [
+        4
+      ]
+    },
+    {
+      "tipo": "opcion_multiple",
+      "nivel": "intermedio",
+      "enunciado": "¿Qué ensayo utiliza PCR en tiempo real para detectar ADN de E6/E7 en cartuchos de la plataforma GeneXpert?",
+      "opciones": [
+        "A. APTIMA HPV Assay",
+        "B. CareHPV",
+        "C. OncoE6 de Arbor Vita",
+        "D. Xpert HPV"
+      ],
+      "respuesta": "D",
+      "explicacion": "Xpert HPV es una PCR en tiempo real que detecta ADN de regiones codificantes E6/E7; los especímenes se procesan en cartuchos individuales GeneXpert.",
+      "paginas": [
+        6
+      ]
+    },
+    {
+      "tipo": "opcion_multiple",
+      "nivel": "avanzado",
+      "enunciado": "Al revisar TODAS las pruebas de la tabla 2, ¿qué afirmación sobre la sensibilidad NIC3 es correcta?",
+      "opciones": [
+        "A. Solo Xpert HPV alcanza una sensibilidad de 100 %.",
+        "B. Cervista HPV 16/18 y Xpert HPV figuran con 100 % de sensibilidad NIC3.",
+        "C. APTIMA HPV tiene sensibilidad de 100 % y especificidad de 100 %.",
+        "D. CareHPV tiene sensibilidad superior a Cobas 4800."
+      ],
+      "respuesta": "B",
+      "explicacion": "La tabla 2 asigna 100 % de sensibilidad NIC3 a Cervista HPV 16/18 y Xpert HPV. Por lo tanto, no hay una sola prueba con el máximo.",
+      "paginas": [
+        8
+      ]
+    },
+    {
+      "tipo": "opcion_multiple",
+      "nivel": "avanzado",
+      "enunciado": "Entre las pruebas CON DATO DE ESPECIFICIDAD en la tabla 2, ¿cuál registra el valor más alto?",
+      "opciones": [
+        "A. APTIMA HPV: 90,2 %.",
+        "B. Xpert HPV: 100 %.",
+        "C. Cobas 4800: 97,3 %.",
+        "D. Captura de Híbridos 2: 97,5 %."
+      ],
+      "respuesta": "A",
+      "explicacion": "APTIMA HPV tiene 90,2 % de especificidad. Los valores 97,3 % de Cobas y 97,5 % de CH2 corresponden a sensibilidad NIC3, no a especificidad.",
+      "paginas": [
+        8
+      ]
+    },
+    {
+      "tipo": "respuesta_corta",
+      "nivel": "básico",
+      "enunciado": "¿Por qué una prueba CH2 positiva no identifica el genotipo de VPH de la muestra?",
+      "opciones": [],
+      "respuesta": "Porque detecta en conjunto la presencia de alguno de 13 tipos VPH-AR mediante una señal de hibridación, sin diferenciarlos individualmente.",
+      "explicacion": "La señal de quimioluminiscencia de HC2 indica presencia o ausencia del grupo de tipos detectados, pero no genotipificación.",
+      "paginas": [
+        3
+      ]
+    },
+    {
+      "tipo": "respuesta_corta",
+      "nivel": "intermedio",
+      "enunciado": "¿Qué diferencia existe entre Cobas 4800 y CH2 respecto de informar VPH 16 y 18?",
+      "opciones": [],
+      "respuesta": "Cobas 4800 informa VPH 16 y VPH 18 separadamente; CH2 informa positividad del grupo de 13 tipos de alto riesgo sin identificar cuál tipo está presente.",
+      "explicacion": "Cobas combina detección de 12 genotipos adicionales con informes específicos para 16 y 18; HC2 es una detección agrupada.",
+      "paginas": [
+        3,
+        5
+      ]
+    },
+    {
+      "tipo": "respuesta_corta",
+      "nivel": "intermedio",
+      "enunciado": "¿Qué región del VPH amplifica GP5+/GP6+ bio PCR-EIA y qué limitación comercial señalan los apuntes?",
+      "opciones": [],
+      "respuesta": "Amplifica un fragmento de la región L1 y, según los apuntes, no se encuentra disponible comercialmente.",
+      "explicacion": "La amplificación de L1 se realiza con cebadores GP5+/GP6+bio; los apuntes indican que esta técnica se usa en investigación y no está disponible comercialmente.",
+      "paginas": [
+        4
+      ]
+    },
+    {
+      "tipo": "respuesta_corta",
+      "nivel": "avanzado",
+      "enunciado": "Distingue el tipo de ácido nucleico que detectan Xpert HPV y APTIMA HPV y explica por qué no son equivalentes.",
+      "opciones": [],
+      "respuesta": "Xpert HPV detecta ADN de regiones codificantes E6/E7 mediante PCR en tiempo real; APTIMA HPV detecta ARNm de E6/E7. Son biomarcadores diferentes.",
+      "explicacion": "Que ambas pruebas se relacionen con E6/E7 no significa que midan lo mismo: una detecta ADN y la otra expresión de ARNm.",
+      "paginas": [
+        6,
+        7
+      ]
+    }
+  ],
+  "estado": "MUESTRA_EDITADA_PARA_DESARROLLO"
+}

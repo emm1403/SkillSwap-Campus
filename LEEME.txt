@@ -1,0 +1,17 @@
+SKILLSWAP CAMPUS — FASE 1
+
+Requisitos: Windows 10/11 de 64 bits, Python 3.10 o posterior, internet para instalar dependencias.
+1. Extrae el ZIP y abre la carpeta SkillSwap_Fase1 en Visual Studio Code.
+2. En una terminal PowerShell de esa carpeta:
+   python --version
+   python -m venv .venv
+   .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+3. Ejecuta el servidor en esa terminal:
+   .\.venv\Scripts\python.exe server.py
+4. Abre una SEGUNDA terminal en la misma carpeta:
+   .\.venv\Scripts\python.exe src\main.py
+5. En la ventana, pulsa Comprobar conexión. Debe avisar que FastAPI está conectado.
+
+Esta versión solo prueba la pantalla y la conexión HTTP local. Los botones académicos muestran lo que falta desarrollar, no tutorías ni pagos reales. No requiere cuentas externas ni claves de IA. No es todavía un APK, y 127.0.0.1 solo corresponde a la computadora donde se ejecuta el servidor. Antes de probar en Android se configurará una dirección accesible por el teléfono y HTTPS para el piloto.
+
+Ícono provisional: opción S del diseño anterior. No hay afiliación institucional confirmada.

@@ -1,0 +1,64 @@
+SKILLSWAP CAMPUS - PUBLICACION WEB EN RENDER
+=============================================
+
+IMPORTANTE: la publicacion GRATIS (render.yaml) es SOLO UNA DEMO.
+Render Free elimina archivos SQLite y materiales al reiniciar/suspender;
+por tanto, NO uses cuentas reales ni prometas persistencia.
+Para conservar cuentas, créditos, tutorías y PDFs, usa plan de pago con
+disco persistente (render-persistente.yaml), o migra las BD a Postgres.
+
+PARTE A - PREPARAR PROYECTO EN WINDOWS
+1. Haz copia de seguridad de toda la carpeta SkillSwap_Fase1.
+2. Descomprime ESTE ZIP en la RAIZ del proyecto, combinando carpetas.
+   SOLO reemplaza: src/main.py, server.py, fase4_server.py,
+   studysprint_api.py, studysprint_validado.py, studysprint_documentos.py,
+   studysprint_avanzado.py.
+   SOLO añade: deploy_web.py, requirements.txt, .python-version,
+   .gitignore, .env.example, render.yaml, render-persistente.yaml,
+   pruebas/probar_publicacion.py y este archivo.
+   NO BORRES: fase5_server.py, CSV ESCO, otros motores StudySprint ni DB locales.
+3. En VS Code terminal desde raiz:
+     .\.venv\Scripts\python.exe pruebas\probar_publicacion.py
+4. Para la prueba unificada, DETEN los dos servidores anteriores
+   (Ctrl+C en las terminales de Flet y FastAPI). Abre una nueva
+   terminal PowerShell en la carpeta del proyecto y escribe:
+     $env:SKILLSWAP_API_URL="http://127.0.0.1:8000/api"
+     .\.venv\Scripts\python.exe -m pip install "flet[web]==1.1.2"
+     .\.venv\Scripts\python.exe -m uvicorn deploy_web:app --host 127.0.0.1 --port 8000
+   No ejecutes fase5_server.py al mismo tiempo EN EL MISMO PUERTO.
+   Cuando termines la prueba, Ctrl+C detiene el servidor unificado.
+   Abre http://127.0.0.1:8000/ y http://127.0.0.1:8000/health
+   Si muestra error de importación, instala el requirements.txt.
+
+PARTE B - GITHUB, USANDO UN REPOSITORIO PRIVADO
+1. Crear repositorio GitHub PRIVATE para SkillSwap; NO subir RAR, .venv, .env,
+   PDFs privados, ni bases de datos reales o de prueba con información personal.
+2. Asegúrate de que el repositorio incluye: todos los archivos Python del
+   proyecto, esco_catalogo.csv, carpeta src y requirements.txt.
+3. Confirma que NO aparecen .env, *.db, *.sqlite3 ni estudios_generados.
+4. Sube usando Git o GitHub Desktop. No compartas claves ni contraseñas.
+
+PARTE C - RENDER
+1. Abre dashboard.render.com y conecta GitHub.
+2. New -> Blueprint y selecciona el repositorio privado.
+3. Blueprint path: render.yaml (opción GRATIS DEMO) o
+   render-persistente.yaml (opción PAGO CON DATOS DURADEROS).
+4. Selecciona el servicio e ingresa GROQ_API_KEY como variable secreta
+   SI vas a probar IA (para pruebas sin IA puedes dejarla vacía).
+   Si empleas StudySprint solo como demo con cuentas Free puedes definir
+   STUDYSPRINT_PILOT_DEMO=1 TEMPORALMENTE y solo para cuentas ficticias;
+   cambia a 0 antes de abrir a usuarios reales.
+5. Al terminar el deploy, abre la URL https://...onrender.com
+   y verifica primero /health, luego /, login, tutorias, StudySprint.
+6. Usa únicamente credenciales ficticias de demo durante el despliegue
+   inicial. Las cuentas de tu PC NO se migran automáticamente.
+
+IMPORTANTE
+- La clave de Groq debe estar SOLO en Render -> Environment; nunca en GitHub.
+- Render incluye TLS/HTTPS pero no reemplaza controles de abuso, revisión de
+  privacidad, rate limits, respaldo ni pruebas reales de carga.
+- El plan gratuito entra en suspensión tras inactividad y pierde sus datos locales.
+- No incluyas el APK anterior ni cambies más de lo necesario.
+- Vercel NO es obligatorio: una URL Render sirve desde Android y PC.
+- Utiliza 1 solo proceso (workers 1) si conservas SQLite local.
+- Si Render cambia el plan o costos, compruébalos antes de contratar.

@@ -1,0 +1,22 @@
+# VERSION PERSISTENTE: requiere servicio y disco DE PAGO.
+# Para usar este archivo en Render, selecciona su ruta al crear Blueprint
+# o copia su contenido a render.yaml ANTES del primer deploy.
+services:
+  - type: web
+    name: skillswap-campus
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn deploy_web:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /health
+    disk:
+      name: skillswap-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: SKILLSWAP_DATA_DIR
+        value: /var/data
+      - key: STUDYSPRINT_PILOT_DEMO
+        value: "0"
+      - key: GROQ_API_KEY
+        sync: false

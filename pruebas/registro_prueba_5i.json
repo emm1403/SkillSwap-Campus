@@ -1,0 +1,114 @@
+{
+  "owner": 1,
+  "source_name": "apuntes_VPH.pdf",
+  "files": {
+    "guia": "01_guia_explicativa.pdf"
+  },
+  "data": {
+    "titulo": "Pruebas de detección del VPH en programas de tamizaje",
+    "introduccion": "El documento describe las distintas pruebas disponibles para la detección del virus del papiloma humano (VPH) en programas de prevención del cáncer cervicouterino, destacando sus tipos, técnicas y rendimiento clínico.",
+    "objetivos": [
+      "Identificar las pruebas de detección de ADN y ARN del VPH",
+      "Comparar sensibilidad y especificidad de las pruebas principales",
+      "Detallar criterios de selección para programas de tamizaje"
+    ],
+    "conceptos": [
+      {
+        "titulo": "Captura de Híbridos 2 (CH2)",
+        "explicacion": "Es la prueba más antigua utilizada en tamizaje, detecta VPH-AR mediante sondas híbridas y se ha validado clínicamente en múltiples estudios.",
+        "ejemplo": "La CH2 permite la detección de VPH-AR por medio de sondas híbridas que se unen a fragmentos de ADN del virus.",
+        "pagina": 2,
+        "evidencia": "la prueba de Captura de Híbridos 2 (CH2) es la prueba más antigua utilizada en tamizaje",
+        "evidencia_comprobada": true,
+        "estado_revision": "APROBACION_AUTOMATICA",
+        "revision_motivo": "El texto de la página 2 indica que la Captura de Híbridos 2 es la prueba más antigua utilizada en tamizaje, detecta 13 tipos de VPH-AR mediante sondas híbridas y ha sido validada clínicamente en múltiples estudios."
+      },
+      {
+        "titulo": "Cervista HPV HR",
+        "explicacion": "Prueba cualitativa que detecta 14 tipos de VPH-AR sin identificación por tipo específico, validada analítica y clínicamente.",
+        "ejemplo": "Cervista HPV HR detecta 14 tipos de VPH-AR en muestras cervicouterinas.",
+        "pagina": 4,
+        "evidencia": "Cervista HPV HR es una prueba de diagnóstico in vitro para la detección cualitativa de 14 tipos de VPH-AR",
+        "evidencia_comprobada": true,
+        "estado_revision": "APROBACION_AUTOMATICA",
+        "revision_motivo": "El texto de la página 4 describe que Cervista HPV HR es una prueba cualitativa que detecta 14 tipos de VPH-AR, no identifica por tipo específico, y ha sido validada analítica y clínicamente."
+      },
+      {
+        "titulo": "Cobas 4800",
+        "explicacion": "Prueba cualitativa que detecta 14 tipos de VPH-AR, reporta genotipos 16 y 18 por separado, validada clínicamente.",
+        "ejemplo": "Cobas 4800 detecta 12 genotipos de alto riesgo y reporta 16 y 18 por separado.",
+        "pagina": 5,
+        "evidencia": "El Cobas 4800 es una prueba cualitativa in vitro que detecta 14 tipos de VPH-AR y que ha sido validada clínicamente",
+        "evidencia_comprobada": true,
+        "estado_revision": "REVISAR",
+        "revision_motivo": "Sin verificación semántica independiente."
+      },
+      {
+        "titulo": "Aptima HPV Assay",
+        "explicacion": "Prueba cualitativa basada en la detección de ARNm de las oncoproteínas E6/E7 de 14 tipos de VPH-AR, no discrimina entre tipos.",
+        "ejemplo": "Aptima HPV Assay detecta la expresión de ARNm de E6/E7 de 14 tipos de VPH-AR.",
+        "pagina": 6,
+        "evidencia": "Es una prueba cualitativa que se basa en la detección directa de la expresión de ARNm de las oncoproteínas E6 y E7",
+        "evidencia_comprobada": true,
+        "estado_revision": "REVISAR",
+        "revision_motivo": "Sin verificación semántica independiente."
+      }
+    ],
+    "relaciones": [
+      "Las pruebas de detección de ADN y ARN del VPH se utilizan en programas de tamizaje",
+      "La sensibilidad y especificidad varían entre las pruebas",
+      "La selección de la prueba depende de validación clínica y operativa"
+    ],
+    "errores_frecuentes": [
+      "Confundir la detección de ADN con la detección de ARN",
+      "Asumir que todas las pruebas detectan los mismos tipos de VPH",
+      "Ignorar la necesidad de validación clínica antes de su uso"
+    ],
+    "preguntas": []
+  },
+  "public_data": {
+    "titulo": "Pruebas de detección del VPH en programas de tamizaje",
+    "introduccion": "Esta guía contiene únicamente conceptos que superaron controles automáticos de cita y concordancia con una revisión independiente. El resultado no constituye certificación académica: contrasta los conceptos con el documento original.",
+    "objetivos": [
+      "Identificar las pruebas de detección de ADN y ARN del VPH",
+      "Comparar sensibilidad y especificidad de las pruebas principales",
+      "Detallar criterios de selección para programas de tamizaje"
+    ],
+    "conceptos": [
+      {
+        "titulo": "Captura de Híbridos 2 (CH2)",
+        "explicacion": "Es la prueba más antigua utilizada en tamizaje, detecta VPH-AR mediante sondas híbridas y se ha validado clínicamente en múltiples estudios.",
+        "ejemplo": "La CH2 permite la detección de VPH-AR por medio de sondas híbridas que se unen a fragmentos de ADN del virus.",
+        "pagina": 2,
+        "evidencia": "la prueba de Captura de Híbridos 2 (CH2) es la prueba más antigua utilizada en tamizaje",
+        "evidencia_comprobada": true,
+        "estado_revision": "APROBACION_AUTOMATICA",
+        "revision_motivo": "El texto de la página 2 indica que la Captura de Híbridos 2 es la prueba más antigua utilizada en tamizaje, detecta 13 tipos de VPH-AR mediante sondas híbridas y ha sido validada clínicamente en múltiples estudios."
+      },
+      {
+        "titulo": "Cervista HPV HR",
+        "explicacion": "Prueba cualitativa que detecta 14 tipos de VPH-AR sin identificación por tipo específico, validada analítica y clínicamente.",
+        "ejemplo": "Cervista HPV HR detecta 14 tipos de VPH-AR en muestras cervicouterinas.",
+        "pagina": 4,
+        "evidencia": "Cervista HPV HR es una prueba de diagnóstico in vitro para la detección cualitativa de 14 tipos de VPH-AR",
+        "evidencia_comprobada": true,
+        "estado_revision": "APROBACION_AUTOMATICA",
+        "revision_motivo": "El texto de la página 4 describe que Cervista HPV HR es una prueba cualitativa que detecta 14 tipos de VPH-AR, no identifica por tipo específico, y ha sido validada analítica y clínicamente."
+      }
+    ],
+    "relaciones": [],
+    "errores_frecuentes": [],
+    "preguntas": []
+  },
+  "revision": {
+    "conceptos_aprobados_automaticamente": 2,
+    "conceptos_por_revisar": 2,
+    "advertencia": "La aprobación automática no certifica exactitud académica."
+  },
+  "warnings": [
+    "Revisión independiente no disponible para conceptos 3-4 (HTTP 429).",
+    "Concepto 3 pendiente de revisión académica: Cobas 4800.",
+    "Concepto 4 pendiente de revisión académica: Aptima HPV Assay."
+  ],
+  "notice": "Material generado por IA, sin certificación académica. Contrástalo con tu PDF."
+}

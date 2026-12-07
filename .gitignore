@@ -1,0 +1,31 @@
+# SECRETOS: nunca subir
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.venv*/
+.vscode/
+.idea/
+.pytest_cache/
+.mypy_cache/
+# Datos personales, historiales, PDFs generados
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+estudios_generados/
+planes_generados/
+demo_vph_resultados/
+*.pdf
+*.rar
+*.zip
+*.log
+# Archivos de configuracion local
+*.bak
+.DS_Store

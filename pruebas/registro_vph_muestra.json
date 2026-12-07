@@ -1,0 +1,364 @@
+{
+  "owner": 1,
+  "source_name": "apuntes_VPH.pdf",
+  "source_sha256": "2e8c9b6220ba50c1be2672bc2396b3b4b789c3b9ba47a682dc1765f46866389c",
+  "files": {
+    "simulacro": "02_simulacro.pdf",
+    "solucionario": "03_solucionario.pdf"
+  },
+  "data": {
+    "titulo": "Pruebas de detección de VPH en programas de tamizaje",
+    "introduccion": "El documento describe las distintas pruebas disponibles para la detección del virus del papiloma humano (VPH) en programas de prevención del cáncer cervicouterino, destacando sus tipos, mecanismos y rendimiento clínico.",
+    "objetivos": [
+      "Identificar los métodos de detección de VPH disponibles",
+      "Comprender las diferencias entre pruebas de ADN y ARN",
+      "Evaluar el rendimiento de las pruebas según sensibilidad y especificidad"
+    ],
+    "conceptos": [],
+    "relaciones": [
+      "Las pruebas de ADN y ARN detectan diferentes biomarcadores del VPH",
+      "La sensibilidad y especificidad varían según la tecnología utilizada",
+      "La selección de la prueba depende de la validación clínica y operativa"
+    ],
+    "errores_frecuentes": [
+      "Confundir la detección de ADN con la detección de ARN",
+      "Suponer que todas las pruebas detectan los mismos tipos de VPH",
+      "Ignorar la necesidad de validación clínica antes de su uso"
+    ],
+    "preguntas": [
+      {
+        "tipo": "opcion_multiple",
+        "nivel": "básico",
+        "enunciado": "¿Cuál de las siguientes pruebas utiliza la técnica de captura de híbridos 2?",
+        "opciones": [
+          "A. CareHPV",
+          "B. Captura de Híbridos 2",
+          "C. Aptima HPV",
+          "D. Xpert HPV"
+        ],
+        "respuesta": "B",
+        "explicacion": "La Captura de Híbridos 2 es la prueba más antigua utilizada en tamizaje y se menciona explícitamente en el documento.",
+        "pagina": 2,
+        "evidencia": "La prueba de Captura de Híbridos 2 (CH2) es la prueba más antigua utilizada en tamizaje",
+        "evidencia_comprobada": true,
+        "control": "CITA_LOCALIZADA_NO_VALIDADA"
+      },
+      {
+        "tipo": "opcion_multiple",
+        "nivel": "básico",
+        "enunciado": "¿Qué prueba detecta 14 tipos de VPH de alto riesgo de forma cualitativa?",
+        "opciones": [
+          "A. Cervista HPV HR",
+          "B. Cobas 4800",
+          "C. Xpert HPV",
+          "D. Aptima HPV"
+        ],
+        "respuesta": "B",
+        "explicacion": "Cobas 4800 detecta 14 tipos de VPH-AR y es cualitativa.",
+        "pagina": 5,
+        "evidencia": "El Cobas 4800 es una prueba cualitativa in vitro que detecta 14 tipos de VPH-AR",
+        "evidencia_comprobada": true,
+        "control": "CITA_LOCALIZADA_NO_VALIDADA"
+      },
+      {
+        "tipo": "opcion_multiple",
+        "nivel": "intermedio",
+        "enunciado": "¿Cuál prueba utiliza PCR en tiempo real para amplificar la región de E6/E7?",
+        "opciones": [
+          "A. CareHPV",
+          "B. Xpert HPV",
+          "C. Aptima HPV",
+          "D. Cervista HPV 16/18"
+        ],
+        "respuesta": "B",
+        "explicacion": "Xpert HPV es una PCR en tiempo real que amplifica E6/E7.",
+        "pagina": 6,
+        "evidencia": "La prueba Xpert HPV es una PCR en tiempo real que detecta simultáneamente el ADN codificante para las oncoproteínas E6/E7",
+        "evidencia_comprobada": true,
+        "control": "CITA_LOCALIZADA_NO_VALIDADA"
+      },
+      {
+        "tipo": "opcion_multiple",
+        "nivel": "intermedio",
+        "enunciado": "¿Qué prueba es una prueba de tira de flujo lateral que detecta E6?",
+        "opciones": [
+          "A. Aptima HPV",
+          "B. OncoE6 de Arbor Vita",
+          "C. Cobas 4800",
+          "D. CareHPV"
+        ],
+        "respuesta": "B",
+        "explicacion": "OncoE6 de Arbor Vita detecta niveles elevados de E6.",
+        "pagina": 7,
+        "evidencia": "La prueba OncoE6 es una prueba de tira de flujo lateral que detecta niveles elevados de E6",
+        "evidencia_comprobada": true,
+        "control": "CITA_LOCALIZADA_NO_VALIDADA"
+      },
+      {
+        "tipo": "opcion_multiple",
+        "nivel": "avanzado",
+        "enunciado": "Según la tabla de rendimiento, ¿qué prueba tiene la mayor sensibilidad?",
+        "opciones": [
+          "A. Captura de Híbridos 2",
+          "B. Xpert HPV",
+          "C. CareHPV",
+          "D. Aptima HPV"
+        ],
+        "respuesta": "B",
+        "explicacion": "Xpert HPV tiene sensibilidad 100% según la tabla.",
+        "pagina": 8,
+        "evidencia": "Xpert HPV 100",
+        "evidencia_comprobada": true,
+        "control": "CITA_LOCALIZADA_NO_VALIDADA"
+      },
+      {
+        "tipo": "opcion_multiple",
+        "nivel": "avanzado",
+        "enunciado": "¿Cuál prueba reporta la especificidad más alta?",
+        "opciones": [
+          "A. Aptima HPV",
+          "B. Xpert HPV",
+          "C. Cobas 4800",
+          "D. CareHPV"
+        ],
+        "respuesta": "A",
+        "explicacion": "Aptima HPV tiene especificidad 90,2%.",
+        "pagina": 8,
+        "evidencia": "Aptima HPV 97,6 90,2",
+        "evidencia_comprobada": true,
+        "control": "CITA_LOCALIZADA_NO_VALIDADA"
+      },
+      {
+        "tipo": "respuesta_corta",
+        "nivel": "básico",
+        "enunciado": "Menciona el nombre de la prueba que detecta VPH-AR mediante ARN.",
+        "opciones": [],
+        "respuesta": "Aptima HPV",
+        "explicacion": "Aptima HPV detecta ARN de E6/E7.",
+        "pagina": 6,
+        "evidencia": "Es una prueba cualitativa que se basa en la detección directa de la expresión de ARNm de las oncoproteínas E6 y E7",
+        "evidencia_comprobada": true,
+        "control": "CITA_LOCALIZADA_NO_VALIDADA"
+      },
+      {
+        "tipo": "respuesta_corta",
+        "nivel": "básico",
+        "enunciado": "¿Qué prueba es la más antigua utilizada en tamizaje?",
+        "opciones": [],
+        "respuesta": "Captura de Híbridos 2",
+        "explicacion": "Captura de Híbridos 2 es la prueba más antigua.",
+        "pagina": 2,
+        "evidencia": "La prueba de Captura de Híbridos 2 (CH2) es la prueba más antigua utilizada en tamizaje",
+        "evidencia_comprobada": true,
+        "control": "CITA_LOCALIZADA_NO_VALIDADA"
+      },
+      {
+        "tipo": "respuesta_corta",
+        "nivel": "intermedio",
+        "enunciado": "¿Cuál prueba utiliza primers GP5+/GP6+?",
+        "opciones": [],
+        "respuesta": "GP5+/GP6+ bio PCR-EIA",
+        "explicacion": "GP5+/GP6+ bio PCR-EIA amplifica región L1.",
+        "pagina": 4,
+        "evidencia": "GP5+/GP6+ bio que amplifican un fragmento de la región L1 del VPH",
+        "evidencia_comprobada": true,
+        "control": "CITA_LOCALIZADA_NO_VALIDADA"
+      },
+      {
+        "tipo": "respuesta_corta",
+        "nivel": "intermedio",
+        "enunciado": "¿Qué prueba es aprobada por la FDA en 2009 para uso con citología?",
+        "opciones": [],
+        "respuesta": "Cervista HPV 16/18",
+        "explicacion": "Cervista HPV 16/18 fue aprobada por la FDA en 2009.",
+        "pagina": 4,
+        "evidencia": "Cervista HPV 16/18 permite la detección de VPH 16 y 18, fue aprobado por la FDA en 2009",
+        "evidencia_comprobada": true,
+        "control": "CITA_LOCALIZADA_NO_VALIDADA"
+      }
+    ]
+  },
+  "public_data": {
+    "titulo": "Pruebas de detección de VPH en programas de tamizaje",
+    "introduccion": "El documento describe las distintas pruebas disponibles para la detección del virus del papiloma humano (VPH) en programas de prevención del cáncer cervicouterino, destacando sus tipos, mecanismos y rendimiento clínico.",
+    "objetivos": [
+      "Identificar los métodos de detección de VPH disponibles",
+      "Comprender las diferencias entre pruebas de ADN y ARN",
+      "Evaluar el rendimiento de las pruebas según sensibilidad y especificidad"
+    ],
+    "conceptos": [],
+    "relaciones": [
+      "Las pruebas de ADN y ARN detectan diferentes biomarcadores del VPH",
+      "La sensibilidad y especificidad varían según la tecnología utilizada",
+      "La selección de la prueba depende de la validación clínica y operativa"
+    ],
+    "errores_frecuentes": [
+      "Confundir la detección de ADN con la detección de ARN",
+      "Suponer que todas las pruebas detectan los mismos tipos de VPH",
+      "Ignorar la necesidad de validación clínica antes de su uso"
+    ],
+    "preguntas": [
+      {
+        "tipo": "opcion_multiple",
+        "nivel": "básico",
+        "enunciado": "¿Cuál de las siguientes pruebas utiliza la técnica de captura de híbridos 2?",
+        "opciones": [
+          "A. CareHPV",
+          "B. Captura de Híbridos 2",
+          "C. Aptima HPV",
+          "D. Xpert HPV"
+        ],
+        "respuesta": "B",
+        "explicacion": "La Captura de Híbridos 2 es la prueba más antigua utilizada en tamizaje y se menciona explícitamente en el documento.",
+        "pagina": 2,
+        "evidencia": "La prueba de Captura de Híbridos 2 (CH2) es la prueba más antigua utilizada en tamizaje",
+        "evidencia_comprobada": true,
+        "control": "CITA_LOCALIZADA_NO_VALIDADA"
+      },
+      {
+        "tipo": "opcion_multiple",
+        "nivel": "básico",
+        "enunciado": "¿Qué prueba detecta 14 tipos de VPH de alto riesgo de forma cualitativa?",
+        "opciones": [
+          "A. Cervista HPV HR",
+          "B. Cobas 4800",
+          "C. Xpert HPV",
+          "D. Aptima HPV"
+        ],
+        "respuesta": "B",
+        "explicacion": "Cobas 4800 detecta 14 tipos de VPH-AR y es cualitativa.",
+        "pagina": 5,
+        "evidencia": "El Cobas 4800 es una prueba cualitativa in vitro que detecta 14 tipos de VPH-AR",
+        "evidencia_comprobada": true,
+        "control": "CITA_LOCALIZADA_NO_VALIDADA"
+      },
+      {
+        "tipo": "opcion_multiple",
+        "nivel": "intermedio",
+        "enunciado": "¿Cuál prueba utiliza PCR en tiempo real para amplificar la región de E6/E7?",
+        "opciones": [
+          "A. CareHPV",
+          "B. Xpert HPV",
+          "C. Aptima HPV",
+          "D. Cervista HPV 16/18"
+        ],
+        "respuesta": "B",
+        "explicacion": "Xpert HPV es una PCR en tiempo real que amplifica E6/E7.",
+        "pagina": 6,
+        "evidencia": "La prueba Xpert HPV es una PCR en tiempo real que detecta simultáneamente el ADN codificante para las oncoproteínas E6/E7",
+        "evidencia_comprobada": true,
+        "control": "CITA_LOCALIZADA_NO_VALIDADA"
+      },
+      {
+        "tipo": "opcion_multiple",
+        "nivel": "intermedio",
+        "enunciado": "¿Qué prueba es una prueba de tira de flujo lateral que detecta E6?",
+        "opciones": [
+          "A. Aptima HPV",
+          "B. OncoE6 de Arbor Vita",
+          "C. Cobas 4800",
+          "D. CareHPV"
+        ],
+        "respuesta": "B",
+        "explicacion": "OncoE6 de Arbor Vita detecta niveles elevados de E6.",
+        "pagina": 7,
+        "evidencia": "La prueba OncoE6 es una prueba de tira de flujo lateral que detecta niveles elevados de E6",
+        "evidencia_comprobada": true,
+        "control": "CITA_LOCALIZADA_NO_VALIDADA"
+      },
+      {
+        "tipo": "opcion_multiple",
+        "nivel": "avanzado",
+        "enunciado": "Según la tabla de rendimiento, ¿qué prueba tiene la mayor sensibilidad?",
+        "opciones": [
+          "A. Captura de Híbridos 2",
+          "B. Xpert HPV",
+          "C. CareHPV",
+          "D. Aptima HPV"
+        ],
+        "respuesta": "B",
+        "explicacion": "Xpert HPV tiene sensibilidad 100% según la tabla.",
+        "pagina": 8,
+        "evidencia": "Xpert HPV 100",
+        "evidencia_comprobada": true,
+        "control": "CITA_LOCALIZADA_NO_VALIDADA"
+      },
+      {
+        "tipo": "opcion_multiple",
+        "nivel": "avanzado",
+        "enunciado": "¿Cuál prueba reporta la especificidad más alta?",
+        "opciones": [
+          "A. Aptima HPV",
+          "B. Xpert HPV",
+          "C. Cobas 4800",
+          "D. CareHPV"
+        ],
+        "respuesta": "A",
+        "explicacion": "Aptima HPV tiene especificidad 90,2%.",
+        "pagina": 8,
+        "evidencia": "Aptima HPV 97,6 90,2",
+        "evidencia_comprobada": true,
+        "control": "CITA_LOCALIZADA_NO_VALIDADA"
+      },
+      {
+        "tipo": "respuesta_corta",
+        "nivel": "básico",
+        "enunciado": "Menciona el nombre de la prueba que detecta VPH-AR mediante ARN.",
+        "opciones": [],
+        "respuesta": "Aptima HPV",
+        "explicacion": "Aptima HPV detecta ARN de E6/E7.",
+        "pagina": 6,
+        "evidencia": "Es una prueba cualitativa que se basa en la detección directa de la expresión de ARNm de las oncoproteínas E6 y E7",
+        "evidencia_comprobada": true,
+        "control": "CITA_LOCALIZADA_NO_VALIDADA"
+      },
+      {
+        "tipo": "respuesta_corta",
+        "nivel": "básico",
+        "enunciado": "¿Qué prueba es la más antigua utilizada en tamizaje?",
+        "opciones": [],
+        "respuesta": "Captura de Híbridos 2",
+        "explicacion": "Captura de Híbridos 2 es la prueba más antigua.",
+        "pagina": 2,
+        "evidencia": "La prueba de Captura de Híbridos 2 (CH2) es la prueba más antigua utilizada en tamizaje",
+        "evidencia_comprobada": true,
+        "control": "CITA_LOCALIZADA_NO_VALIDADA"
+      },
+      {
+        "tipo": "respuesta_corta",
+        "nivel": "intermedio",
+        "enunciado": "¿Cuál prueba utiliza primers GP5+/GP6+?",
+        "opciones": [],
+        "respuesta": "GP5+/GP6+ bio PCR-EIA",
+        "explicacion": "GP5+/GP6+ bio PCR-EIA amplifica región L1.",
+        "pagina": 4,
+        "evidencia": "GP5+/GP6+ bio que amplifican un fragmento de la región L1 del VPH",
+        "evidencia_comprobada": true,
+        "control": "CITA_LOCALIZADA_NO_VALIDADA"
+      },
+      {
+        "tipo": "respuesta_corta",
+        "nivel": "intermedio",
+        "enunciado": "¿Qué prueba es aprobada por la FDA en 2009 para uso con citología?",
+        "opciones": [],
+        "respuesta": "Cervista HPV 16/18",
+        "explicacion": "Cervista HPV 16/18 fue aprobada por la FDA en 2009.",
+        "pagina": 4,
+        "evidencia": "Cervista HPV 16/18 permite la detección de VPH 16 y 18, fue aprobado por la FDA en 2009",
+        "evidencia_comprobada": true,
+        "control": "CITA_LOCALIZADA_NO_VALIDADA"
+      }
+    ]
+  },
+  "revision": {
+    "conceptos_aprobados_automaticamente": 0,
+    "conceptos_por_revisar": 0,
+    "reintentos_disponibles": 0,
+    "advertencia": "La aprobación automática no certifica exactitud académica."
+  },
+  "warnings": [
+    "Pregunta 5: cita sin coincidencia literal; requiere revisión.",
+    "Las preguntas y respuestas son orientativas; no han superado una segunda revisión semántica."
+  ],
+  "notice": "Material generado por IA, sin certificación académica. Contrástalo con tu PDF."
+}
